@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block body %}
+    <h2>Witaj {{ current_user.username }}</h2>
+
+    <!-- FORMULARZ DODAWANIA -->
+    <form action="{{ url_for('date_panel') }}" method="POST">
+        <input type="date" name="date" value="{{ today_date }}" required>
+        
+        <select name="product_id" required>
+            <option value="">Wybierz produkt</option>
+            {% for p in products %}
+                <option value="{{ p.id }}">{{ p.name }} ({{ p.kcal }} kcal)</option>
+            {% endfor %}
+        </select>
+
+        <input type="number" name="amount_gr" placeholder="Gramy" required>
+        <button type="submit">Dodaj</button>
+    </form>
+
+    <hr>
+
+    <!-- LISTA WPISÓW -->
+    <h3>Twoje wpisy:</h3>
+    <ul>
+        {% for log in logs %}
+            <strong>[{{log.date.strftime('%d.%m.%Y')}}]</strong>
+            <li>
+            {% if log.product %}
+                {{ log.product.name }} - {{ log.amount_gr }}g 
+                (Obliczone kcal: {{ (log.amount_gr * log.product.kcal) / 100 }})
+            {% else %}
+                <span>[Produkt usunięty]</span> - {{ log.amount_gr }}g
+            {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+    <a href="{{ url_for('user_panel')}}">powerót na panel użytkownika</a>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block header%}
+    <h1>APLIKACJA DIETETYCZNA - FITKALK</h1>
+{% endblock %}
+{% block body %}
+    <a href="{{ url_for('auth.login') }}">Logowanie</a>
+</br>
+    <a href="{{ url_for('auth.register')}}">Rejestracja</a>
+</br>
+    <a href="{{ url_for('user_panel')}}">Panel użytkownika</a>
+    
+{% endblock %}

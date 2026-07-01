@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block header %}
+<h1> Panel Rejestracji </h1>
+{% endblock%}
+
+{% block body %}
+<div class="content">
+    <form action="{{ url_for('auth.register')}}" method="POST">
+        <table>
+            <tr>
+                <td><label for="username">Login:</label></td>
+                <td><input type="text" name="username" id="username" required></td>
+            </tr>
+            <tr>
+                <td><label for="password">Hasło:</label></td>
+                <td><input type="password" name="password" id="password" required></td>
+            </tr>
+            <tr>
+                <td><label for="daily_kcal_goal">Dzienny cel kalorii:</label></td>
+                <td><input type="number" name="daily_kcal_goal" id="kcalgoal"></td>
+            </tr>
+            <tr>
+                <td><label for="admin_secret">Kod autoryzacji admina (tylko dla administracji):</label></td>
+                <td><input type="password" name="admin_secret" id="admin_secret"></td>
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align: center;">
+                    <button type="submit">Zarejestruj się</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>
+<a href="{{ url_for('home') }}">powrót na stronę główną</a>
+<a href="{{ url_for('auth.login')}}">Masz już konto? Zaloguj się</a>
+{% endblock %}

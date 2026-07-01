@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block header %}
+    <h1>Panel edycji użytkownika</h1>
+{% endblock %}
+
+{% block body %}
+<form method="POST">
+    <label>Nazwa użytkownika</label>
+    <input type="text" name="username" value="{{ user.username }}">
+
+    <label>Dzienne kcal</label>
+    <input type="number" name="daily_kcal_goal" value="{{ user.daily_kcal_goal }}">
+
+    <label>
+        <input type="checkbox" name="is_admin" {% if user.is_admin %}checked{% endif %}>
+        Czy admin
+    </label>
+
+    <button type="submit">Zapisz</button>
+</form>
+{% endblock %}

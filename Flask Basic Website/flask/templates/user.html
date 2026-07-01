@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block header %}
+    <h1>Witaj, {{current_user.username }}!</h1>
+{% endblock %}
+{% block body %}
+    <h3>Dodaj produkt do swojego dziennika:</h3>
+<form action="{{ url_for('user_panel') }}" method="POST">
+    <label for="product_select">Wybierz produkt:</label>
+    <select name="product_id" id="product_select" required>
+        <option value="" disabled selected>Wybierz z listy</option>
+        {% for product in products %}
+            <option value="{{ product.id }}">
+                {{ product.name }} ({{ product.kcal }} kcal/100g)
+            </option>
+        {% endfor %}
+    </select>
+
+    <input type="number" name="amount_gr" placeholder="Ile gramów?" required>
+    <button type="submit">Dodaj</button>
+</form>
+<h4>Lub przejrzyj inne dni:</h4>
+<a href="{{ url_for('date_panel')}}">Panel z datami</a>
+{% if current_user.is_admin == True %}
+<h4>Panel admina:</h4>
+<a href="{{ url_for('admin_panel.add_product') }}">panel admina</a>
+{% endif %}
+<hr>
+<h3>Twoje dzisiejsze posiłki:</h3>
+<ul>
+    {% for log in logs %}
+        <li>
+            {% if log.product %}
+                {{ log.product.name }} - {{ log.amount_gr }}g 
+                (Obliczone kcal: {{ (log.amount_gr * log.product.kcal) / 100 }})
+            {% else %}
+                <span>[Produkt usunięty]</span> - {{ log.amount_gr }}g
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>
+{% if left > 0 %}
+<h3>Ilość kalorii jaką musisz jeszcze dzisiaj zjeść: </h3>
+<p>{{ left }} kcal</p>
+{% else %}
+<h3>Gratulacje! osiągnąłeś wymaganą ilość zjedzonych kalorii</h3>
+{% endif %}
+<a href="{{ url_for('home') }}">powrót na stronę główną</a>
+<form action="{{url_for('auth.logout')}}" method="POST">
+    <button type="submit">Wyloguj</button>
+</form>
+{% endblock %}

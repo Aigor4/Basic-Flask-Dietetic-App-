@@ -1,0 +1,24 @@
+[2026-06-16 14:20:59] WARNING — Nieudana próba logowania dla użytkownika: 'admin'
+[2026-06-16 14:21:12] INFO — Zarejestrowano nowego użytkownika: 'admin' (admin=True)
+[2026-06-16 14:21:18] INFO — Logowanie: użytkownik 'admin' zalogował się pomyślnie
+[2026-06-16 14:21:23] INFO — Admin 'admin' usunął produkt: 'awokado' (id=4)
+[2026-06-16 14:21:24] INFO — Admin 'admin' usunął produkt: 'bekon' (id=5)
+[2026-06-16 14:21:26] INFO — Admin 'admin' usunął użytkownika: 'Edytowany' (id=9)
+[2026-06-16 14:21:27] INFO — Admin 'admin' usunął użytkownika: 'Igor' (id=10)
+[2026-06-16 14:21:29] INFO — Admin 'admin' usunął użytkownika: '1234' (id=11)
+[2026-06-16 14:21:30] INFO — Admin 'admin' usunął użytkownika: 'Kordian' (id=12)
+[2026-06-16 14:21:34] INFO — Wylogowanie: użytkownik 'admin' wylogował się
+[2026-06-16 14:21:44] INFO — Zarejestrowano nowego użytkownika: 'user' (admin=False)
+[2026-06-16 14:21:49] INFO — Logowanie: użytkownik 'admin' zalogował się pomyślnie
+[2026-06-16 14:21:58] ERROR — Błąd edycji użytkownika id=14: name 'stara_nazwa' is not defined
+[2026-06-16 14:27:04] ERROR — Błąd edycji użytkownika id=14: name 'stara_nazwa' is not defined
+[2026-06-16 14:27:21] INFO — Logowanie: użytkownik 'admin' zalogował się pomyślnie
+[2026-06-16 14:27:29] INFO — Admin 'admin' edytował użytkownika: 'user' -> 'user' (id=14)
+[2026-06-16 14:27:41] INFO — Admin 'admin' edytował użytkownika: 'user' -> 'user2' (id=14)
+[2026-06-16 14:27:44] INFO — Admin 'admin' edytował użytkownika: 'user2' -> 'user' (id=14)
+[2026-06-16 14:28:23] INFO — Admin 'admin' dodał produkt: 'ryż' (100.0 kcal)
+[2026-06-16 14:32:43] INFO - Logowanie: użytkownik 'admin' zalogował się pomyślnie
+[2026-06-16 14:32:56] INFO - Admin 'admin' dodał produkt: 'makaron' (50.0 kcal)
+[2026-06-16 14:40:55] INFO - Logowanie: użytkownik 'admin' zalogował się pomyślnie
+[2026-06-16 14:41:14] INFO - Użytkownik 'admin' dodał wpis: produkt_id=3, 200.0 g
+[2026-06-16 14:42:33] INFO - Logowanie: użytkownik 'admin' zalogował się pomyślnie

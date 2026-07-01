@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block header %}
+<h1>Panel Logowania</h1>
+{% endblock %}
+
+{% block body %}
+<div class="content">
+    {# Formularz wysyła dane metodą POST do Twojej funkcji w Pythonie #}
+    <form action="{{ url_for('auth.login') }}" method="POST">
+        <table>
+            <tr>
+                <td><label for="login">Login:</label></td>
+                <td><input type="text" name="username" id="login" required></td>
+            </tr>
+            <tr>
+                <td><label for="password">Hasło:</label></td>
+                <td><input type="password" name="password" id="password" required></td>
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align: center;">
+                    <button type="submit">Zaloguj się</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>
+<a href="{{ url_for('home') }}">powrót na stronę główną</a>
+{% endblock %}
